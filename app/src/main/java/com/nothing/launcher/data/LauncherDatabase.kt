@@ -2,6 +2,7 @@
 package com.nothing.launcher.data
 
 import android.content.Context
+import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -31,6 +32,7 @@ abstract class LauncherDatabase : RoomDatabase() {
     companion object {
 
         private const val DB_NAME = "nothing_launcher.db"
+        private const val TAG = "NothingLauncher"
 
         @Volatile
         private var instance: LauncherDatabase? = null
@@ -40,13 +42,16 @@ abstract class LauncherDatabase : RoomDatabase() {
                 instance ?: buildDatabase(context).also { instance = it }
             }
 
-        private fun buildDatabase(context: Context): LauncherDatabase =
-            Room.databaseBuilder(
+        private fun buildDatabase(context: Context): LauncherDatabase {
+            Log.d(TAG, "Building LauncherDatabase...")
+            return Room.databaseBuilder(
                 context.applicationContext,
                 LauncherDatabase::class.java,
                 DB_NAME
             )
                 .fallbackToDestructiveMigration()
                 .build()
+                .also { Log.d(TAG, "LauncherDatabase initialized successfully") }
+        }
     }
 }

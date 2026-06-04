@@ -1,9 +1,9 @@
-// app/src/main/java/com/nothing/launcher/AppDrawerActivity.kt
 package com.nothing.launcher
 
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.view.animation.AccelerateInterpolator
@@ -24,29 +24,18 @@ import kotlinx.coroutines.launch
 
 /**
  * Full-screen, translucent app drawer.
- *
- * Entered from [MainActivity] via swipe-up gesture with a slide-up transition.
- * Exited via back press or app tap, both with a slide-down transition.
- *
- * Layout (activity_app_drawer.xml):
- *   ConstraintLayout (drawer_scrim background)
- *   ├── EditText [etSearch]   — top-anchored search field, NDot font
- *   └── RecyclerView [rvDrawer] — 4-column grid of all installed apps
- *
- * Long-pressing an app opens an "Add to Home" flow that finds the next
- * available grid cell on page 0 and calls [HomeViewModel.pinToGrid].
- *
- * Theme: Theme.NothingLauncher.Translucent (transparent window, FLAG_SHOW_WALLPAPER)
  */
 class AppDrawerActivity : AppCompatActivity() {
 
-    private lateinit var binding:        ActivityAppDrawerBinding
-    private lateinit var viewModel:      HomeViewModel
-    private lateinit var drawerAdapter:  AppDrawerAdapter
+    private lateinit var binding: ActivityAppDrawerBinding
+    private lateinit var viewModel: HomeViewModel
+    private lateinit var drawerAdapter: AppDrawerAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        // Fix: Uses short name WindowManager instead of inline android.view.WindowManager
         window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
 
         binding = ActivityAppDrawerBinding.inflate(layoutInflater)
@@ -60,19 +49,16 @@ class AppDrawerActivity : AppCompatActivity() {
         animateIn()
     }
 
-    // ── ViewModel ─────────────────────────────────────────────────────────────
-
     private fun initViewModel() {
-        val app     = application as NothingLauncherApp
+        val app = application as NothingLauncherApp
         val factory = HomeViewModelFactory(
-            dao    = app.database.homeScreenDao(),
+            dao = app.database.homeScreenDao(),
             loader = app.appLoader,
-            prefs  = app.prefs
+            prefs = app.prefs
         )
         viewModel = ViewModelProvider(this, factory)[HomeViewModel::class.java]
     }
 
-    // ── RecyclerView ──────────────────────────────────────────────────────────
 
     private fun setupRecyclerView() {
         drawerAdapter = AppDrawerAdapter(
@@ -86,14 +72,13 @@ class AppDrawerActivity : AppCompatActivity() {
         )
 
         binding.rvDrawer.apply {
-            adapter        = drawerAdapter
-            layoutManager  = GridLayoutManager(this@AppDrawerActivity, DRAWER_COLUMNS)
-            itemAnimator   = null
+            adapter = drawerAdapter
+            layoutManager = GridLayoutManager(this@AppDrawerActivity, DRAWER_COLUMNS)
+            itemAnimator = null
+            // Fix: Uses short name View instead of inline android.view.View
             overScrollMode = View.OVER_SCROLL_NEVER
         }
     }
-
-    // ── Search ────────────────────────────────────────────────────────────────
 
     private fun setupSearch() {
         binding.etSearch.addTextChangedListener(object : TextWatcher {
@@ -105,8 +90,6 @@ class AppDrawerActivity : AppCompatActivity() {
         })
     }
 
-    // ── App list observation ──────────────────────────────────────────────────
-
     private fun observeApps() {
         lifecycleScope.launch {
             (application as NothingLauncherApp).appLoader.apps.collectLatest { apps ->
@@ -115,19 +98,12 @@ class AppDrawerActivity : AppCompatActivity() {
         }
     }
 
-    // ── Pin to home ───────────────────────────────────────────────────────────
-
-    /**
-     * Auto-places [app] at the first free cell on page 0 of the home grid.
-     * Scans row-major (left-to-right, top-to-bottom) up to gridRows × gridColumns.
-     * If the grid is full, the request is silently dropped — a production UI
-     * would display a toast or open a page-picker overlay.
-     */
     private fun pinAppToHome(app: AppItem) {
+        Log.d("AppDrawerActivity", "pinAppToHome called for ${app.label}")
         lifecycleScope.launch {
-            val prefs    = (application as NothingLauncherApp).prefs
-            val cols     = prefs.gridColumns
-            val rows     = prefs.gridRows
+            val prefs = (application as NothingLauncherApp).prefs
+            val cols = prefs.gridColumns
+            val rows = prefs.gridRows
             val occupied = viewModel.gridItems.value
                 .map { it.first }
                 .map { it.row to it.col }
@@ -136,6 +112,7 @@ class AppDrawerActivity : AppCompatActivity() {
             outer@ for (r in 0 until rows) {
                 for (c in 0 until cols) {
                     if ((r to c) !in occupied) {
+                        Log.d("AppDrawerActivity", "Pinning ${app.label} to grid at row=$r col=$c")
                         viewModel.pinToGrid(app, page = 0, row = r, col = c)
                         break@outer
                     }
@@ -144,18 +121,13 @@ class AppDrawerActivity : AppCompatActivity() {
         }
     }
 
-    // ── Back / close ──────────────────────────────────────────────────────────
-
     private fun setupBackHandler() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = closeDrawer()
         })
     }
 
-    // ── Transitions ───────────────────────────────────────────────────────────
-
     private fun animateIn() {
-        // Post so the view has been measured and height is non-zero
         binding.root.post {
             binding.root.translationY = binding.root.height.toFloat()
             binding.root.animate()

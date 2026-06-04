@@ -1,6 +1,7 @@
 // app/src/main/java/com/nothing/launcher/adapter/AppDrawerAdapter.kt
 package com.nothing.launcher.adapter
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,7 +12,7 @@ import com.nothing.launcher.databinding.ItemAppDrawerBinding
 import com.nothing.launcher.model.AppItem
 
 /**
- * Adapter for the app-drawer grid in [AppDrawerActivity].
+ * Adapter for the app-drawer grid in [com.nothing.launcher.AppDrawerActivity].
  *
  * Supports real-time search filtering: [setApps] sets the master list;
  * [filter] applies a query to produce the visible subset.  Both ultimately
@@ -87,8 +88,45 @@ class AppDrawerAdapter(
         ) {
             binding.iconView.setAppIcon(app.icon, isMono = false)  // always colour in drawer
             binding.tvLabel.text = app.label.uppercase()
-            binding.root.setOnClickListener     { onClick(app) }
-            binding.root.setOnLongClickListener { v -> onLongClick(app, v); true }
+
+            binding.root.setOnClickListener {
+                Log.d("AppDrawerAdapter", "Clicked: ${app.label}")
+                onClick(app)
+            }
+
+            // Timer-based long-press detection
+            val handler = android.os.Handler(android.os.Looper.getMainLooper())
+            var longPressRunnable: Runnable? = null
+            var lastTouchX = 0f
+            var lastTouchY = 0f
+
+            binding.root.setOnTouchListener { v, event ->
+                when (event.action) {
+                    android.view.MotionEvent.ACTION_DOWN -> {
+                        lastTouchX = event.x
+                        lastTouchY = event.y
+                        longPressRunnable = Runnable {
+                            Log.d("AppDrawerAdapter", "Long-press detected on ${app.label}")
+                            onLongClick(app, v)
+                        }
+                        handler.postDelayed(longPressRunnable!!, 500)
+                        false
+                    }
+                    android.view.MotionEvent.ACTION_MOVE -> {
+                        val dx = (event.x - lastTouchX).toInt()
+                        val dy = (event.y - lastTouchY).toInt()
+                        if (dx * dx + dy * dy > 10000) {  // ~100px threshold
+                            longPressRunnable?.let { handler.removeCallbacks(it) }
+                        }
+                        false
+                    }
+                    android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                        longPressRunnable?.let { handler.removeCallbacks(it) }
+                        false
+                    }
+                    else -> false
+                }
+            }
         }
     }
 

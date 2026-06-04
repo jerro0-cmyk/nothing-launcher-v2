@@ -29,6 +29,7 @@ import com.nothing.launcher.utils.GestureHandler
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var gestureHandler: GestureHandler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,20 +59,28 @@ class MainActivity : AppCompatActivity() {
             offscreenPageLimit = 1        // keep widgets page alive while on home
             setCurrentItem(HomePagerAdapter.PAGE_HOME, false)
             // Suppress the default EdgeEffect glow — Nothing OS is clean
-            getChildAt(0)?.overScrollMode = View.OVER_SCROLL_NEVER
+            post { getChildAt(0)?.overScrollMode = View.OVER_SCROLL_NEVER }
         }
     }
 
     // ── Gesture routing ───────────────────────────────────────────────────────
 
     private fun setupGestures() {
-        binding.root.setOnTouchListener(
-            GestureHandler(this, object : GestureHandler.Callback {
-                override fun onSwipeUp()   = openAppDrawer()
-                override fun onSwipeDown() = expandNotifications()
-                override fun onDoubleTap() = scrollToHome()
-            })
-        )
+        gestureHandler = GestureHandler(this, object : GestureHandler.Callback {
+            override fun onSwipeUp()   = openAppDrawer()
+            override fun onSwipeDown() = expandNotifications()
+            override fun onDoubleTap() = scrollToHome()
+        })
+    }
+
+    override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+        // Intercept touch BEFORE ViewPager2 consumes it
+        if (::gestureHandler.isInitialized) {
+            if (gestureHandler.onTouch(binding.root, event)) {
+                return true  // Gesture recognized, consumed
+            }
+        }
+        return super.dispatchTouchEvent(event)
     }
 
     private fun openAppDrawer() {

@@ -9,7 +9,9 @@
 -->
 <resources>
 
-    <!-- ── Primary palette ──────────────────────────────────────────────── -->
+    <color name="colorBackground">#000000</color>
+
+    <!-- ── Primary palette ─────────────────────────────────────────────── -->
     <color name="nothing_black">#FF000000</color>
     <color name="nothing_white">#FFFFFFFF</color>
 
@@ -25,7 +27,7 @@
     <!-- Search field background -->
     <color name="nothing_white_08">#14FFFFFF</color>
 
-    <!-- ── Semantic aliases ──────────────────────────────────────────────── -->
+    <!-- ── Semantic aliases ─────────────────────────────────────────────── -->
     <!-- App drawer scrim — 92% black so wallpaper is barely visible -->
     <color name="drawer_scrim">#EB000000</color>
     <!-- Search field fill -->

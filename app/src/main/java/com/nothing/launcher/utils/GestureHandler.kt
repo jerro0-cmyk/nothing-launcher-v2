@@ -2,6 +2,7 @@
 package com.nothing.launcher.utils
 
 import android.content.Context
+import android.util.Log
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
@@ -43,6 +44,7 @@ class GestureHandler(
         object : GestureDetector.SimpleOnGestureListener() {
 
             override fun onDoubleTap(e: MotionEvent): Boolean {
+                Log.d("GestureHandler", "Double tap detected")
                 callback.onDoubleTap()
                 return true
             }
@@ -57,12 +59,29 @@ class GestureHandler(
                 val diffX = e2.x - start.x
                 val diffY = e2.y - start.y
 
-                // Require vertical dominance — reject diagonal swipes
-                if (abs(diffY) <= abs(diffX)) return false
-                if (abs(diffY) < SWIPE_MIN_DISTANCE) return false
-                if (abs(velocityY) < SWIPE_MIN_VELOCITY) return false
+                Log.d("GestureHandler", "Fling: diffY=$diffY diffX=$diffX velY=$velocityY velX=$velocityX")
 
-                if (diffY < 0) callback.onSwipeUp() else callback.onSwipeDown()
+                // Require vertical dominance — reject diagonal swipes
+                if (abs(diffY) <= abs(diffX)) {
+                    Log.d("GestureHandler", "Rejected: diagonal swipe")
+                    return false
+                }
+                if (abs(diffY) < SWIPE_MIN_DISTANCE) {
+                    Log.d("GestureHandler", "Rejected: distance too small")
+                    return false
+                }
+                if (abs(velocityY) < SWIPE_MIN_VELOCITY) {
+                    Log.d("GestureHandler", "Rejected: velocity too low")
+                    return false
+                }
+
+                if (diffY < 0) {
+                    Log.d("GestureHandler", "Swipe UP detected")
+                    callback.onSwipeUp()
+                } else {
+                    Log.d("GestureHandler", "Swipe DOWN detected")
+                    callback.onSwipeDown()
+                }
                 return true
             }
 
@@ -73,10 +92,10 @@ class GestureHandler(
 
     override fun onTouch(v: View, event: MotionEvent): Boolean {
         val consumed = detector.onTouchEvent(event)
-        // Ensure accessibility / click events still reach the view
-        if (!consumed && event.action == MotionEvent.ACTION_UP) {
-            v.performClick()
+        if (event.action == MotionEvent.ACTION_DOWN) {
+            Log.d("GestureHandler", "Touch detected at (${event.x}, ${event.y})")
         }
+        // Don't block touch events — allow ViewPager2 to handle swipes
         return consumed
     }
 

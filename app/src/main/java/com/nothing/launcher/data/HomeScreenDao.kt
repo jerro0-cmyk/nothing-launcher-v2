@@ -31,7 +31,7 @@ interface HomeScreenDao {
         """
         SELECT * FROM home_screen_items
         WHERE isDock = 0 AND isWidget = 0
-        ORDER BY page ASC, row ASC, col ASC
+        ORDER BY page ASC, `row` ASC, `col` ASC
         """
     )
     fun observeGridItems(): Flow<List<HomeScreenEntity>>
@@ -39,7 +39,7 @@ interface HomeScreenDao {
     /**
      * Observe all dock slots ordered left-to-right.
      */
-    @Query("SELECT * FROM home_screen_items WHERE isDock = 1 ORDER BY col ASC")
+    @Query("SELECT * FROM home_screen_items WHERE isDock = 1 ORDER BY `col` ASC")
     fun observeDockItems(): Flow<List<HomeScreenEntity>>
 
     /**
@@ -65,9 +65,9 @@ interface HomeScreenDao {
      */
     @Query(
         """
-        SELECT col FROM home_screen_items
+        SELECT `col` FROM home_screen_items
         WHERE isDock = 1
-        ORDER BY col ASC
+        ORDER BY `col` ASC
         """
     )
     suspend fun occupiedDockCols(): List<Int>
@@ -107,7 +107,7 @@ interface HomeScreenDao {
     @Query(
         """
         UPDATE home_screen_items
-        SET page = :page, row = :row, col = :col
+        SET page = :page, `row` = :row, `col` = :col
         WHERE id = :id
         """
     )

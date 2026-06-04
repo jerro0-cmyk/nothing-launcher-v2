@@ -39,7 +39,7 @@
         <item name="colorOnSecondary">@color/nothing_black</item>
         <item name="colorSurface">@color/nothing_black</item>
         <item name="colorOnSurface">@color/nothing_white</item>
-        <item name="colorBackground">@color/nothing_black</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
         <item name="colorOnBackground">@color/nothing_white</item>
 
         <!-- PopupMenu (icon long-press context menu) -->
@@ -83,5 +83,9 @@
         <item name="android:textColor">@color/nothing_white_40</item>
         <item name="android:letterSpacing">0.15</item>
     </style>
-
+    <style name="TextAppearance.NothingLauncher" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:fontFamily">sans-serif-monospace</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+    </style>
 </resources>

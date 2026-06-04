@@ -14,7 +14,9 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:padding="8dp">
+    android:padding="8dp"
+    android:longClickable="true"
+    android:focusable="true">
 
     <com.nothing.launcher.ui.NothingIconView
         android:id="@+id/iconView"

@@ -25,7 +25,7 @@ import java.util.UUID
     ]
 )
 data class HomeScreenEntity(
-    @PrimaryKey
+    @field:PrimaryKey
     val id: String = UUID.randomUUID().toString(),
 
     /** Package name of the hosted app (e.g. "com.google.android.gm"). */
