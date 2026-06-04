@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app/src/main/res/values/strings.xml -->
+<resources>
+    <string name="app_name">Nothing Launcher</string>
+
+    <!-- App drawer -->
+    <string name="search_hint">SEARCH APPS</string>
+
+    <!-- Widget labels (shown in system widget picker) -->
+    <string name="widget_clock_label">Dot Clock</string>
+    <string name="widget_battery_label">Dot Battery</string>
+    <string name="widget_steps_label">Dot Steps</string>
+
+    <!-- Icon context-menu actions -->
+    <string name="action_remove">Remove</string>
+    <string name="action_add_dock">Add to Dock</string>
+    <string name="action_app_info">App Info</string>
+    <string name="action_uninstall">Uninstall</string>
+</resources>

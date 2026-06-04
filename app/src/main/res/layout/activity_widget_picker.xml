@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/layout/activity_widget_picker.xml
+  WidgetPickerActivity has no UI of its own — it immediately launches the
+  system widget-picker intent.  This transparent placeholder satisfies the
+  setContentView() call and lets the window background show the wallpaper.
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent" />

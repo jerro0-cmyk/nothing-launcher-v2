@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/values/colors.xml
+  Nothing OS design-system colour tokens.
+
+  Philosophy: strictly monochrome — no brand colour anywhere in the launcher.
+  All alpha values are expressed as two-digit hex prefix on white (#FFFFFF):
+    FF = 100%  B3 = 70%  66 = 40%  28 = 16%  1A = 10%  14 = 8%
+-->
+<resources>
+
+    <!-- ── Primary palette ──────────────────────────────────────────────── -->
+    <color name="nothing_black">#FF000000</color>
+    <color name="nothing_white">#FFFFFFFF</color>
+
+    <!-- ── White at various opacities ───────────────────────────────────── -->
+    <!-- Secondary text, stat numbers, dock bg hint -->
+    <color name="nothing_white_70">#B3FFFFFF</color>
+    <!-- Search hint text, tertiary labels -->
+    <color name="nothing_white_40">#66FFFFFF</color>
+    <!-- Unlit dot colour — barely visible on black -->
+    <color name="nothing_white_16">#28FFFFFF</color>
+    <!-- Ripple / highlight on icon long-press -->
+    <color name="nothing_white_10">#1AFFFFFF</color>
+    <!-- Search field background -->
+    <color name="nothing_white_08">#14FFFFFF</color>
+
+    <!-- ── Semantic aliases ──────────────────────────────────────────────── -->
+    <!-- App drawer scrim — 92% black so wallpaper is barely visible -->
+    <color name="drawer_scrim">#EB000000</color>
+    <!-- Search field fill -->
+    <color name="search_bg">#14FFFFFF</color>
+    <!-- Unlit dot (alias for nothing_white_16) -->
+    <color name="dot_unlit">#28FFFFFF</color>
+
+</resources>

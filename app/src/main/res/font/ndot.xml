@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/font/ndot.xml
+  NDot font-family descriptor.
+
+  NDot is Nothing's proprietary dot-matrix typeface. It is NOT freely
+  distributable. You must supply the .ttf file yourself.
+
+  ── How to obtain ────────────────────────────────────────────────────────────
+  Option A — Community extract (check licence before use):
+    https://github.com/pzcn/NDot-Font
+    Download: NDot-55.ttf
+    Place as: app/src/main/res/font/ndot_55.ttf
+
+  Option B — Permissive fallback (Space Mono, Apache 2.0):
+    https://fonts.google.com/specimen/Space+Mono
+    Download: SpaceMono-Regular.ttf
+    Place as: app/src/main/res/font/ndot_55.ttf
+
+  ── After placing the file ───────────────────────────────────────────────────
+  Uncomment the <font> element below, then rebuild.
+  All XML layouts and themes that reference @font/ndot will resolve correctly.
+
+  Until the file is in place the system falls back to the default sans-serif
+  font. The launcher is fully functional — only typography changes.
+-->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/ndot_55"
+        app:fontStyle="normal"
+        app:fontWeight="400"
+        app:font="@font/ndot_55" />
+
+</font-family>

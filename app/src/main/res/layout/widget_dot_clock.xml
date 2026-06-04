@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/layout/widget_dot_clock.xml
+  RemoteViews layout for DotClockWidgetProvider.
+
+  DotMatrixClockView cannot be used directly in RemoteViews (custom views
+  are not supported).  Instead, the provider renders it off-screen to a
+  Bitmap and pushes it into ivDotClock via setImageViewBitmap().
+
+  View IDs referenced in DotClockWidgetProvider.kt:
+    ivDotClock — receives the rendered clock bitmap
+    tvDate     — receives the formatted date string
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/nothing_black"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/ivDotClock"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/widget_clock_label" />
+
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="10sp"
+        android:textColor="@color/nothing_white_70"
+        android:fontFamily="@font/ndot"
+        android:letterSpacing="0.10" />
+
+</LinearLayout>

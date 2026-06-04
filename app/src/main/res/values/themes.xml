@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/values/themes.xml
+  Nothing Launcher theme tree.
+
+  Base: Theme.MaterialComponents.DayNight.NoActionBar
+  All Material colour slots are overridden to pure monochrome so any Material
+  component that leaks into the launcher (PopupMenu, dialogs) matches the
+  Nothing OS aesthetic automatically.
+-->
+<resources>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         Main launcher theme
+         ══════════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.NothingLauncher" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Window -->
+        <item name="android:windowBackground">@color/nothing_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/nothing_black</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Text -->
+        <item name="android:textColor">@color/nothing_white</item>
+        <item name="android:textColorSecondary">@color/nothing_white_70</item>
+        <item name="android:textColorHint">@color/nothing_white_40</item>
+
+        <!-- Ripple / highlight — subtle, never coloured -->
+        <item name="android:colorControlHighlight">@color/nothing_white_10</item>
+        <item name="colorControlHighlight">@color/nothing_white_10</item>
+
+        <!-- Material colour system — all mapped to B&W -->
+        <item name="colorPrimary">@color/nothing_white</item>
+        <item name="colorOnPrimary">@color/nothing_black</item>
+        <item name="colorPrimaryVariant">@color/nothing_white_70</item>
+        <item name="colorSecondary">@color/nothing_white_70</item>
+        <item name="colorOnSecondary">@color/nothing_black</item>
+        <item name="colorSurface">@color/nothing_black</item>
+        <item name="colorOnSurface">@color/nothing_white</item>
+        <item name="colorBackground">@color/nothing_black</item>
+        <item name="colorOnBackground">@color/nothing_white</item>
+
+        <!-- PopupMenu (icon long-press context menu) -->
+        <item name="popupMenuStyle">@style/Widget.NothingLauncher.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.NothingLauncher.PopupMenu</item>
+
+    </style>
+
+    <!-- ── Translucent — AppDrawerActivity, WidgetPickerActivity ─────────── -->
+    <style name="Theme.NothingLauncher.Translucent" parent="Theme.NothingLauncher">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <!-- Disable default window animation; custom translate anim handles it -->
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!-- ── PopupMenu ─────────────────────────────────────────────────────── -->
+    <style name="Widget.NothingLauncher.PopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+
+    <!-- ── Text appearances ──────────────────────────────────────────────── -->
+
+    <!-- Icon label: 10 sp, uppercase, tracked, NDot -->
+    <style name="TextAppearance.NothingLauncher.IconLabel">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/nothing_white</item>
+        <item name="android:letterSpacing">0.10</item>
+    </style>
+
+    <!-- Date / secondary text: 12 sp, 70% white -->
+    <style name="TextAppearance.NothingLauncher.Secondary">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/nothing_white_70</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Caption labels (BATTERY, STEPS): 9 sp, 40% white, wide tracking -->
+    <style name="TextAppearance.NothingLauncher.Caption">
+        <item name="android:textSize">9sp</item>
+        <item name="android:textColor">@color/nothing_white_40</item>
+        <item name="android:letterSpacing">0.15</item>
+    </style>
+
+</resources>
