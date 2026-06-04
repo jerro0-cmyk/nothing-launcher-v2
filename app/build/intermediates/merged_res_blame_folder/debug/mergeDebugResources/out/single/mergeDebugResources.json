@@ -1,0 +1,170 @@
+[
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/font_ndot_55.otf.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/font/ndot_55.otf"
+    },
+    {
+        "merged": "com.nothing.launcher.app-debug-39:/layout_item_app_drawer.xml.flat",
+        "source": "com.nothing.launcher.app-main-41:/layout/item_app_drawer.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/xml_dot_clock_widget_info.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/xml/dot_clock_widget_info.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_item_dock.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/item_dock.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/font_ndot.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/font/ndot.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_widget_battery.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/widget_battery.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-anydpi-v26_ic_launcher_round_round.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-anydpi-v26/ic_launcher_round_round.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_ic_launcher_round_foreground.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/ic_launcher_round_foreground.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_bg_popup_menu.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/bg_popup_menu.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_bg_dock.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/bg_dock.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/xml_backup_rules.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/xml_data_extraction_rules.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_activity_widget_picker.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/activity_widget_picker.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_widget_dot_clock.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/widget_dot_clock.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/anim_slide_up.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/anim/slide_up.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_activity_main.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_widget_steps.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/widget_steps.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_activity_app_drawer.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/activity_app_drawer.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_ic_launcher_round_background.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/ic_launcher_round_background.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/anim_slide_down.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/anim/slide_down.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/menu_menu_app_icon.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/menu/menu_app_icon.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_item_app_drawer.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/item_app_drawer.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_fragment_home.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/xml_steps_widget_info.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/xml/steps_widget_info.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/drawable_bg_search.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/drawable/bg_search.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_item_app_grid.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/item_app_grid.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/layout_fragment_widgets.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/fragment_widgets.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/xml_battery_widget_info.xml.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/xml/battery_widget_info.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-debug-39:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/mipmap-hdpi/ic_launcher_round.png"
+    }
+]

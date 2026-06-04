@@ -1,0 +1,132 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/data/HomeScreenDao.kt</file>
+  <line>49</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.data</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.data.HomeScreenDao kotlinx.coroutines.flow.Flow&lt;java.util.List&lt;com.nothing.launcher.data.HomeScreenEntity&gt;&gt; observeWidgetItems()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;observeWidgetItems&quot; is never used</description>
+  <highlighted_element>observeWidgetItems</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/data/HomeScreenDao.kt</file>
+  <line>55</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.data</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.data.HomeScreenDao java.lang.Object findByPackage(java.lang.String packageName, kotlin.coroutines.Continuation&lt;? super java.util.List&lt;com.nothing.launcher.data.HomeScreenEntity&gt;&gt; $completion)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;findByPackage&quot; is never used</description>
+  <highlighted_element>findByPackage</highlighted_element>
+  <language>kotlin</language>
+  <offset>16</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/data/HomeScreenDao.kt</file>
+  <line>61</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.data</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.data.HomeScreenDao java.lang.Object dockCount(kotlin.coroutines.Continuation&lt;? super java.lang.Integer&gt; $completion)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;dockCount&quot; is never used</description>
+  <highlighted_element>dockCount</highlighted_element>
+  <language>kotlin</language>
+  <offset>16</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/data/HomeScreenDao.kt</file>
+  <line>88</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.data</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.data.HomeScreenDao java.lang.Object update(com.nothing.launcher.data.HomeScreenEntity item, kotlin.coroutines.Continuation&lt;? super kotlin.Unit&gt; $completion)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;update&quot; is never used</description>
+  <highlighted_element>update</highlighted_element>
+  <language>kotlin</language>
+  <offset>16</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/data/HomeScreenDao.kt</file>
+  <line>120</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.data</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.data.HomeScreenDao java.lang.Object deleteAll(kotlin.coroutines.Continuation&lt;? super kotlin.Unit&gt; $completion)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;deleteAll&quot; is never used</description>
+  <highlighted_element>deleteAll</highlighted_element>
+  <language>kotlin</language>
+  <offset>16</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/utils/LauncherPrefs.kt</file>
+  <line>57</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.utils</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.utils.LauncherPrefs int getDefaultPage()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;defaultPage&quot; is never used</description>
+  <highlighted_element>defaultPage</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/viewmodel/HomeViewModel.kt</file>
+  <line>153</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.viewmodel</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.viewmodel.HomeViewModel void moveItem(java.lang.String entityId, int page, int row, int col)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;moveItem&quot; is never used</description>
+  <highlighted_element>moveItem</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/viewmodel/HomeViewModel.kt</file>
+  <line>171</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.viewmodel</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.viewmodel.HomeViewModel void removePackage(java.lang.String packageName)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;removePackage&quot; is never used</description>
+  <highlighted_element>removePackage</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/viewmodel/HomeViewModel.kt</file>
+  <line>205</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.viewmodel</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.viewmodel.HomeViewModel void refreshApps()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;refreshApps&quot; is never used</description>
+  <highlighted_element>refreshApps</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/widget/NothingWidgetHostView.kt</file>
+  <line>60</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.widget</package>
+  <entry_point TYPE="field" FQNAME="com.nothing.launcher.widget.NothingWidgetHostView monoFilter" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;monoFilter&quot; is never used</description>
+  <highlighted_element>monoFilter</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+</problems>

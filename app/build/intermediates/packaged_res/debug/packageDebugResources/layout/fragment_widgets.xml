@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/layout/fragment_widgets.xml
+  Left-swipe widgets panel (ViewPager2 page 0).
+
+  View IDs referenced in WidgetsFragment.kt:
+    clockView   — DotMatrixClockView (self-ticking via ACTION_TIME_TICK)
+    tvDate      — "WEDNESDAY, 3 JUNE"
+    batteryBar  — DotProgressBarView, 20 dots
+    tvBattery   — "74%"
+    stepsBar    — DotProgressBarView, 20 dots
+    tvSteps     — "4,521"
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp"
+    android:background="@android:color/transparent">
+
+    <!-- Dot-matrix clock — height drives dot sizing via onSizeChanged -->
+    <com.nothing.launcher.ui.DotMatrixClockView
+        android:id="@+id/clockView"
+        android:layout_width="match_parent"
+        android:layout_height="100dp" />
+
+    <Space android:layout_width="0dp" android:layout_height="14dp" />
+
+    <!-- Date line -->
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:textSize="12sp"
+        android:textColor="@color/nothing_white_70"
+        android:fontFamily="@font/ndot"
+        android:letterSpacing="0.08"
+        android:text="WEDNESDAY, 3 JUNE" />
+
+    <Space android:layout_width="0dp" android:layout_height="52dp" />
+
+    <!-- ── Battery ───────────────────────────────────────────────────────── -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.nothing.launcher.ui.DotProgressBarView
+            android:id="@+id/batteryBar"
+            android:layout_width="0dp"
+            android:layout_height="10dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvBattery"
+            android:layout_width="44dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textSize="12sp"
+            android:textColor="@color/nothing_white_70"
+            android:fontFamily="@font/ndot"
+            android:gravity="end"
+            android:text="—" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:text="BATTERY"
+        android:textSize="9sp"
+        android:textColor="@color/nothing_white_40"
+        android:fontFamily="@font/ndot"
+        android:letterSpacing="0.15" />
+
+    <Space android:layout_width="0dp" android:layout_height="32dp" />
+
+    <!-- ── Steps ─────────────────────────────────────────────────────────── -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.nothing.launcher.ui.DotProgressBarView
+            android:id="@+id/stepsBar"
+            android:layout_width="0dp"
+            android:layout_height="10dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvSteps"
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textSize="12sp"
+            android:textColor="@color/nothing_white_70"
+            android:fontFamily="@font/ndot"
+            android:gravity="end"
+            android:text="0" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:text="STEPS"
+        android:textSize="9sp"
+        android:textColor="@color/nothing_white_40"
+        android:fontFamily="@font/ndot"
+        android:letterSpacing="0.15" />
+
+</LinearLayout>

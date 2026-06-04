@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/xml/dot_clock_widget_info.xml
+  AppWidget provider metadata for DotClockWidgetProvider.
+
+  targetCellWidth/Height require API 31+; minWidth/minHeight are the compat
+  fallback for API 26-30 (Android 8.0 - 11).
+  updatePeriodMillis = 60 000 ms (1 min) — minimum the system honours is ~30 min
+  in Doze mode, but on an active S24+ it fires reliably every minute.
+-->
+<appwidget-provider
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="80dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="60000"
+    android:initialLayout="@layout/widget_dot_clock"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_clock_label"
+    android:previewImage="@mipmap/ic_launcher" />

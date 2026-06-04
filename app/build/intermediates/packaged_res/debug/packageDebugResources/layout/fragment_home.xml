@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/layout/fragment_home.xml
+  Main home-screen page (ViewPager2 page 1).
+
+  Structure:
+    ConstraintLayout (transparent — wallpaper shows through)
+    ├── RecyclerView [rvGrid]   — 4-column icon grid, scrolls vertically
+    └── LinearLayout [dockBar] — frosted pill, pinned to bottom, 88% screen width
+        └── RecyclerView [rvDock] — horizontal, 4 icon slots
+
+  The dock RecyclerView uses wrap_content width so the 4 fixed-width items
+  (72 dp each) stay centred inside the dockBar via gravity="center".
+
+  View IDs referenced in HomeFragment.kt:
+    rvGrid, dockBar, rvDock
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a1a">
+
+    <!-- Icon grid — occupies all space above the dock -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvGrid"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dockBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Dock bar — frosted-black pill, 88% screen width, 80 dp tall -->
+    <LinearLayout
+        android:id="@+id/dockBar"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/bg_dock"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.88">
+
+        <!--
+          wrap_content width so the RecyclerView hugs its items;
+          dockBar gravity="center" then centres it horizontally.
+        -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDock"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:overScrollMode="never" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

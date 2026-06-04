@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/layout/item_app_grid.xml
+  Single cell in the home-screen icon grid (AppGridAdapter).
+
+  View IDs:
+    iconView — NothingIconView (squircle + icon, optional mono mode)
+    tvLabel  — uppercase NDot label beneath the icon
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="8dp">
+
+    <com.nothing.launcher.ui.NothingIconView
+        android:id="@+id/iconView"
+        android:layout_width="56dp"
+        android:layout_height="56dp" />
+
+    <TextView
+        android:id="@+id/tvLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textSize="10sp"
+        android:textColor="@color/nothing_white"
+        android:fontFamily="@font/ndot"
+        android:letterSpacing="0.10"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:maxWidth="72dp" />
+
+</LinearLayout>

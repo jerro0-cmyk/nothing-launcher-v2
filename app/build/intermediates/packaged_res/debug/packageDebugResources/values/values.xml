@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorBackground">#000000</color>
+    <color name="dot_unlit">#28FFFFFF</color>
+    <color name="drawer_scrim">#EB000000</color>
+    <color name="nothing_black">#FF000000</color>
+    <color name="nothing_white">#FFFFFFFF</color>
+    <color name="nothing_white_08">#14FFFFFF</color>
+    <color name="nothing_white_10">#1AFFFFFF</color>
+    <color name="nothing_white_16">#28FFFFFF</color>
+    <color name="nothing_white_40">#66FFFFFF</color>
+    <color name="nothing_white_70">#B3FFFFFF</color>
+    <color name="search_bg">#14FFFFFF</color>
+    <dimen name="clock_widget_height">100dp</dimen>
+    <dimen name="dock_corner_radius">28dp</dimen>
+    <dimen name="dock_height">80dp</dimen>
+    <dimen name="dock_icon_size">60dp</dimen>
+    <dimen name="dock_item_width">72dp</dimen>
+    <dimen name="dock_margin_bottom">16dp</dimen>
+    <dimen name="dot_bar_height">10dp</dimen>
+    <dimen name="drawer_margin_horizontal">16dp</dimen>
+    <dimen name="drawer_margin_top">24dp</dimen>
+    <dimen name="drawer_search_corner_radius">8dp</dimen>
+    <dimen name="drawer_search_height">52dp</dimen>
+    <dimen name="icon_cell_padding">8dp</dimen>
+    <dimen name="icon_corner_radius">16dp</dimen>
+    <dimen name="icon_label_margin_top">6dp</dimen>
+    <dimen name="icon_label_max_width">72dp</dimen>
+    <dimen name="icon_size">56dp</dimen>
+    <dimen name="popup_corner_radius">12dp</dimen>
+    <string name="action_add_dock">Add to Dock</string>
+    <string name="action_app_info">App Info</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="app_name">Nothing Launcher</string>
+    <string name="search_hint">SEARCH APPS</string>
+    <string name="widget_battery_label">Dot Battery</string>
+    <string name="widget_clock_label">Dot Clock</string>
+    <string name="widget_steps_label">Dot Steps</string>
+    <style name="TextAppearance.NothingLauncher" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:fontFamily">sans-serif-monospace</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.NothingLauncher.Caption">
+        <item name="android:textSize">9sp</item>
+        <item name="android:textColor">@color/nothing_white_40</item>
+        <item name="android:letterSpacing">0.15</item>
+    </style>
+    <style name="TextAppearance.NothingLauncher.IconLabel">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/nothing_white</item>
+        <item name="android:letterSpacing">0.10</item>
+    </style>
+    <style name="TextAppearance.NothingLauncher.Secondary">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/nothing_white_70</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+    <style name="Theme.NothingLauncher" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        
+        <item name="android:windowBackground">@color/nothing_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/nothing_black</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        
+        <item name="android:textColor">@color/nothing_white</item>
+        <item name="android:textColorSecondary">@color/nothing_white_70</item>
+        <item name="android:textColorHint">@color/nothing_white_40</item>
+
+        
+        <item name="android:colorControlHighlight">@color/nothing_white_10</item>
+        <item name="colorControlHighlight">@color/nothing_white_10</item>
+
+        
+        <item name="colorPrimary">@color/nothing_white</item>
+        <item name="colorOnPrimary">@color/nothing_black</item>
+        <item name="colorPrimaryVariant">@color/nothing_white_70</item>
+        <item name="colorSecondary">@color/nothing_white_70</item>
+        <item name="colorOnSecondary">@color/nothing_black</item>
+        <item name="colorSurface">@color/nothing_black</item>
+        <item name="colorOnSurface">@color/nothing_white</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorOnBackground">@color/nothing_white</item>
+
+        
+        <item name="popupMenuStyle">@style/Widget.NothingLauncher.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.NothingLauncher.PopupMenu</item>
+
+    </style>
+    <style name="Theme.NothingLauncher.Translucent" parent="Theme.NothingLauncher">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <style name="Widget.NothingLauncher.PopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+</resources>

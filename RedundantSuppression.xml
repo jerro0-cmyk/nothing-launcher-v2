@@ -1,0 +1,18 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/widget/StepsWidgetProvider.kt</file>
+  <line>70</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.widget</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.widget.StepsWidgetProvider.Companion int fetchStepsFromHealthConnect(android.content.Context context)" />
+  <problem_class id="RedundantSuppression" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Redundant suppression</problem_class>
+  <hints>
+    <hint value="UNUSED_PARAMETER;kotlin" />
+  </hints>
+  <description>Redundant suppression</description>
+  <highlighted_element>@Suppress(&quot;UNUSED_PARAMETER&quot;) context: Context</highlighted_element>
+  <language>kotlin</language>
+  <offset>48</offset>
+  <length>46</length>
+</problem>
+</problems>

@@ -1,0 +1,16 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/app/src/main/java/com/nothing/launcher/widget/StepsWidgetProvider.kt</file>
+  <line>70</line>
+  <module>nothing-launcher-v2.app.main</module>
+  <package>com.nothing.launcher.widget</package>
+  <entry_point TYPE="method" FQNAME="com.nothing.launcher.widget.StepsWidgetProvider.Companion int fetchStepsFromHealthConnect(android.content.Context context)" />
+  <problem_class id="SameReturnValue" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Method always returns the same value</problem_class>
+  <hints />
+  <description>Method &lt;code&gt;fetchStepsFromHealthConnect()&lt;/code&gt; always returns &lt;code&gt;0&lt;/code&gt;</description>
+  <highlighted_element>fetchStepsFromHealthConnect</highlighted_element>
+  <language>kotlin</language>
+  <offset>20</offset>
+  <length>27</length>
+</problem>
+</problems>

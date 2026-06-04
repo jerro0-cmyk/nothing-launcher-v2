@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/menu/menu_app_icon.xml
+  PopupMenu shown on long-press of a home-screen icon.
+  IDs referenced in HomeFragment.kt showIconContextMenu().
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_remove"
+        android:title="@string/action_remove"
+        android:orderInCategory="1" />
+
+    <item
+        android:id="@+id/action_add_dock"
+        android:title="@string/action_add_dock"
+        android:orderInCategory="2" />
+
+    <item
+        android:id="@+id/action_app_info"
+        android:title="@string/action_app_info"
+        android:orderInCategory="3" />
+
+    <item
+        android:id="@+id/action_uninstall"
+        android:title="@string/action_uninstall"
+        android:orderInCategory="4" />
+
+</menu>

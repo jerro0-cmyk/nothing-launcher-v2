@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app/src/main/AndroidManifest.xml -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.nothing.launcher"
+    android:versionCode="1"
+    android:versionName="1.0" >
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+
+    <!-- ── Permissions ─────────────────────────────────────────────────────── -->
+
+
+    <!-- Boot: re-prime AppLoader cache after restart -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Query all packages: required to populate the app drawer on API 30+ -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!--
+         AppWidget host: lets the user place third-party widgets.
+         This is a signatureOrSystem permission; on non-rooted devices the user
+         grants it explicitly the first time a widget is added.
+         Grant via ADB for debug: adb shell appwidget grantbindappwidgetpermission com.nothing.launcher
+    -->
+    <uses-permission android:name="android.permission.BIND_APPWIDGET" />
+
+    <!-- Wallpaper: render live wallpaper behind the transparent home screen -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
+
+    <!-- Expand notification shade on swipe-down gesture -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+
+    <!-- Health Connect: steps widget (stub — permission declared for future use) -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+
+    <permission
+        android:name="com.nothing.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.nothing.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- ── Application ─────────────────────────────────────────────────────── -->
+    <application
+        android:name="com.nothing.launcher.NothingLauncherApp"
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:debuggable="true"
+        android:extractNativeLibs="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:testOnly="true"
+        android:theme="@style/Theme.NothingLauncher" >
+
+        <!-- ── HOME activity ──────────────────────────────────────────────── -->
+        <!--
+          launchMode="singleTask" ensures only one instance ever runs.
+          stateNotNeeded="true"   allows Android to kill/restart without
+                                  saving instance state (the DB holds all state).
+          clearTaskOnLaunch="true" clears the back stack when the user presses home
+                                  from any app, matching standard launcher behaviour.
+        -->
+        <activity
+            android:name="com.nothing.launcher.MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="portrait"
+            android:stateNotNeeded="true"
+            android:windowSoftInputMode="adjustPan" >
+
+            <!-- Declare as the system HOME -->
+            <intent-filter android:priority="1" >
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ── App drawer ─────────────────────────────────────────────────── -->
+        <activity
+            android:name="com.nothing.launcher.AppDrawerActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.NothingLauncher.Translucent"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ── Widget picker ──────────────────────────────────────────────── -->
+        <activity
+            android:name="com.nothing.launcher.widget.WidgetPickerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.NothingLauncher.Translucent" />
+
+        <!-- ── Receivers ──────────────────────────────────────────────────── -->
+
+
+        <!-- Package install / remove → refresh app list + clean DB -->
+        <receiver
+            android:name="com.nothing.launcher.receiver.PackageChangeReceiver"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Boot → re-prime AppLoader -->
+        <receiver
+            android:name="com.nothing.launcher.receiver.BootReceiver"
+            android:exported="true" >
+            <intent-filter android:priority="500" >
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ── Widget providers ───────────────────────────────────────────── -->
+
+        <receiver
+            android:name="com.nothing.launcher.widget.DotClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_clock_label" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dot_clock_widget_info" />
+        </receiver>
+        <receiver
+            android:name="com.nothing.launcher.widget.BatteryWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_battery_label" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BATTERY_CHANGED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/battery_widget_info" />
+        </receiver>
+        <receiver
+            android:name="com.nothing.launcher.widget.StepsWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_steps_label" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/steps_widget_info" />
+        </receiver>
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.nothing.launcher.androidx-startup"
+            android:exported="false" >
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:directBootAware="true"
+            android:exported="false" />
+
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP" >
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

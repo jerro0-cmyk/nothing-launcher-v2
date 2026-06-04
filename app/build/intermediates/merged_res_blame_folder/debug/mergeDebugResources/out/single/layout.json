@@ -1,0 +1,50 @@
+[
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/item_dock.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/item_dock.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/activity_widget_picker.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/activity_widget_picker.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/activity_app_drawer.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/activity_app_drawer.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/widget_battery.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/widget_battery.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/fragment_home.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/item_app_drawer.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/item_app_drawer.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/widget_steps.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/widget_steps.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/widget_dot_clock.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/widget_dot_clock.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/activity_main.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.nothing.launcher.app-mergeDebugResources-38:/layout/item_app_drawer.xml",
+        "source": "com.nothing.launcher.app-main-41:/layout/item_app_drawer.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/fragment_widgets.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/fragment_widgets.xml"
+    },
+    {
+        "merged": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-mergeDebugResources-38:/layout/item_app_grid.xml",
+        "source": "/Users/admin/.gradle/daemon/9.0.0/com.nothing.launcher.app-main-41:/layout/item_app_grid.xml"
+    }
+]

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  app/src/main/res/layout/item_dock.xml
+  Single slot in the bottom dock strip (DockAdapter).
+
+  Fixed width 72 dp: 4 items × 72 dp = 288 dp, centred inside the
+  ~346 dp dock bar (88% of ~393 dp S24+ screen width).
+  No label — dock icons are larger (60 dp) and label-free per Nothing OS spec.
+
+  View ID:
+    iconView — NothingIconView
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="72dp"
+    android:layout_height="match_parent"
+    android:gravity="center">
+
+    <com.nothing.launcher.ui.NothingIconView
+        android:id="@+id/iconView"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center" />
+
+</FrameLayout>
